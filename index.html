@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="A beautiful, real-time temperature converter — instantly convert between Celsius, Fahrenheit, and Kelvin with visual thermometer feedback and history tracking." />
+  <meta name="keywords" content="temperature converter, celsius to fahrenheit, fahrenheit to kelvin, kelvin to celsius, unit converter" />
+  <meta name="author" content="Temperature Converter App" />
+  <meta property="og:title" content="Temperature Converter — Celsius · Fahrenheit · Kelvin" />
+  <meta property="og:description" content="A beautiful, real-time temperature converter with animated thermometer, history log, and dark mode." />
+  <meta name="theme-color" content="#0f0c29" />
+  <title>Temperature Converter — Celsius · Fahrenheit · Kelvin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Background orbs -->
+  <div class="bg-orb bg-orb--1" aria-hidden="true"></div>
+  <div class="bg-orb bg-orb--2" aria-hidden="true"></div>
+  <div class="bg-orb bg-orb--3" aria-hidden="true"></div>
+
+  <div class="app-wrapper">
+
+    <!-- Header -->
+    <header class="app-header">
+      <div class="header-icon" aria-hidden="true">🌡️</div>
+      <div class="header-text">
+        <h1 class="app-title">Temperature Converter</h1>
+        <p class="app-subtitle">Celsius · Fahrenheit · Kelvin — Real-time &amp; Precise</p>
+      </div>
+    </header>
+
+    <!-- Main converter card -->
+    <main class="converter-card" id="main-converter" aria-label="Temperature conversion tool">
+
+      <!-- Temperature Scale Selector -->
+      <section class="scale-selector" aria-label="Select input temperature scale">
+        <p class="section-label">Convert from</p>
+        <div class="scale-tabs" role="tablist" aria-label="Input temperature unit">
+          <button
+            class="scale-tab active"
+            id="tab-celsius"
+            role="tab"
+            aria-selected="true"
+            aria-controls="input-panel"
+            data-unit="celsius"
+            title="Celsius (°C)"
+          >
+            <span class="tab-symbol">°C</span>
+            <span class="tab-name">Celsius</span>
+          </button>
+          <button
+            class="scale-tab"
+            id="tab-fahrenheit"
+            role="tab"
+            aria-selected="false"
+            aria-controls="input-panel"
+            data-unit="fahrenheit"
+            title="Fahrenheit (°F)"
+          >
+            <span class="tab-symbol">°F</span>
+            <span class="tab-name">Fahrenheit</span>
+          </button>
+          <button
+            class="scale-tab"
+            id="tab-kelvin"
+            role="tab"
+            aria-selected="false"
+            aria-controls="input-panel"
+            data-unit="kelvin"
+            title="Kelvin (K)"
+          >
+            <span class="tab-symbol">K</span>
+            <span class="tab-name">Kelvin</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Input Panel -->
+      <section class="input-panel" id="input-panel" role="tabpanel">
+        <div class="input-group">
+          <label for="temp-input" class="input-label">
+            Enter temperature
+            <span class="input-unit-badge" id="input-unit-badge">°C</span>
+          </label>
+          <div class="input-wrapper">
+            <input
+              type="number"
+              id="temp-input"
+              class="temp-input"
+              placeholder="e.g. 100"
+              autocomplete="off"
+              inputmode="decimal"
+              aria-describedby="input-hint"
+              step="any"
+            />
+            <button class="clear-btn" id="clear-btn" aria-label="Clear input" title="Clear">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+              </svg>
+            </button>
+          </div>
+          <p class="input-hint" id="input-hint">Type a value and watch the results update instantly</p>
+        </div>
+
+        <!-- Quick preset buttons -->
+        <div class="presets" aria-label="Quick preset temperatures">
+          <p class="presets-label">Quick presets</p>
+          <div class="preset-grid">
+            <button class="preset-btn" data-value="0" aria-label="Water freezing point">
+              <span class="preset-icon">🧊</span>
+              <span class="preset-text">Freezing</span>
+              <span class="preset-val" id="preset-freeze-val">0°C</span>
+            </button>
+            <button class="preset-btn" data-value="100" aria-label="Water boiling point">
+              <span class="preset-icon">♨️</span>
+              <span class="preset-text">Boiling</span>
+              <span class="preset-val" id="preset-boil-val">100°C</span>
+            </button>
+            <button class="preset-btn" data-value="37" aria-label="Human body temperature">
+              <span class="preset-icon">🫀</span>
+              <span class="preset-text">Body Temp</span>
+              <span class="preset-val" id="preset-body-val">37°C</span>
+            </button>
+            <button class="preset-btn" data-value="-273.15" aria-label="Absolute zero">
+              <span class="preset-icon">❄️</span>
+              <span class="preset-text">Abs. Zero</span>
+              <span class="preset-val" id="preset-abs-val">−273.15°C</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Results Grid -->
+      <section class="results-section" aria-label="Conversion results" aria-live="polite">
+        <p class="section-label">Results</p>
+        <div class="results-grid">
+
+          <div class="result-card" id="result-celsius" data-unit="celsius">
+            <div class="result-header">
+              <div class="result-dot celsius-dot" aria-hidden="true"></div>
+              <span class="result-scale-name">Celsius</span>
+              <button class="copy-btn" data-target="celsius" aria-label="Copy Celsius value" title="Copy to clipboard">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                </svg>
+              </button>
+            </div>
+            <div class="result-value-wrapper">
+              <span class="result-value" id="celsius-value">—</span>
+              <span class="result-symbol">°C</span>
+            </div>
+            <div class="result-bar">
+              <div class="result-bar-fill celsius-bar" id="celsius-bar" style="width: 0%"></div>
+            </div>
+          </div>
+
+          <div class="result-card" id="result-fahrenheit" data-unit="fahrenheit">
+            <div class="result-header">
+              <div class="result-dot fahrenheit-dot" aria-hidden="true"></div>
+              <span class="result-scale-name">Fahrenheit</span>
+              <button class="copy-btn" data-target="fahrenheit" aria-label="Copy Fahrenheit value" title="Copy to clipboard">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                </svg>
+              </button>
+            </div>
+            <div class="result-value-wrapper">
+              <span class="result-value" id="fahrenheit-value">—</span>
+              <span class="result-symbol">°F</span>
+            </div>
+            <div class="result-bar">
+              <div class="result-bar-fill fahrenheit-bar" id="fahrenheit-bar" style="width: 0%"></div>
+            </div>
+          </div>
+
+          <div class="result-card" id="result-kelvin" data-unit="kelvin">
+            <div class="result-header">
+              <div class="result-dot kelvin-dot" aria-hidden="true"></div>
+              <span class="result-scale-name">Kelvin</span>
+              <button class="copy-btn" data-target="kelvin" aria-label="Copy Kelvin value" title="Copy to clipboard">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                </svg>
+              </button>
+            </div>
+            <div class="result-value-wrapper">
+              <span class="result-value" id="kelvin-value">—</span>
+              <span class="result-symbol">K</span>
+            </div>
+            <div class="result-bar">
+              <div class="result-bar-fill kelvin-bar" id="kelvin-bar" style="width: 0%"></div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- Thermometer Visualizer -->
+      <section class="thermometer-section" aria-label="Visual temperature gauge">
+        <p class="section-label">Visual gauge</p>
+        <div class="thermometer-container">
+          <div class="temp-labels" aria-hidden="true">
+            <span class="temp-label-top">Hot 🔥</span>
+            <span class="temp-label-mid">Warm ☀️</span>
+            <span class="temp-label-bot">Cold 🧊</span>
+          </div>
+          <div class="thermometer" role="progressbar" aria-label="Temperature gauge" aria-valuemin="-100" aria-valuemax="200" aria-valuenow="0">
+            <div class="therm-tube">
+              <div class="therm-fill" id="therm-fill"></div>
+              <div class="therm-markers" aria-hidden="true">
+                <div class="therm-marker" style="bottom: 72%"><span>100°C</span></div>
+                <div class="therm-marker" style="bottom: 52%"><span>0°C</span></div>
+                <div class="therm-marker" style="bottom: 25%"><span>−50°C</span></div>
+              </div>
+            </div>
+            <div class="therm-bulb" id="therm-bulb"></div>
+          </div>
+          <div class="temp-context-card" id="temp-context">
+            <span class="context-emoji" id="context-emoji">🌡️</span>
+            <span class="context-text" id="context-text">Enter a temperature to see its context</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Formula reference -->
+      <section class="formulas-section" aria-label="Conversion formulas reference">
+        <details class="formula-details">
+          <summary class="formula-summary">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="formula-icon" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="12" y1="8" x2="12" y2="12"></line>
+              <line x1="12" y1="16" x2="12.01" y2="16"></line>
+            </svg>
+            Conversion Formulas
+          </summary>
+          <div class="formula-grid">
+            <div class="formula-item">
+              <span class="formula-from">°C → °F</span>
+              <code class="formula-code">(°C × 9/5) + 32</code>
+            </div>
+            <div class="formula-item">
+              <span class="formula-from">°F → °C</span>
+              <code class="formula-code">(°F − 32) × 5/9</code>
+            </div>
+            <div class="formula-item">
+              <span class="formula-from">°C → K</span>
+              <code class="formula-code">°C + 273.15</code>
+            </div>
+            <div class="formula-item">
+              <span class="formula-from">K → °C</span>
+              <code class="formula-code">K − 273.15</code>
+            </div>
+            <div class="formula-item">
+              <span class="formula-from">°F → K</span>
+              <code class="formula-code">(°F − 32) × 5/9 + 273.15</code>
+            </div>
+            <div class="formula-item">
+              <span class="formula-from">K → °F</span>
+              <code class="formula-code">(K − 273.15) × 9/5 + 32</code>
+            </div>
+          </div>
+        </details>
+      </section>
+
+    </main>
+
+    <!-- Conversion History -->
+    <section class="history-section" id="history-section" aria-label="Conversion history">
+      <div class="history-header">
+        <h2 class="history-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <polyline points="1 4 1 10 7 10"></polyline>
+            <path d="M3.51 15a9 9 0 1 0 .49-3.51"></path>
+          </svg>
+          Recent Conversions
+        </h2>
+        <button class="clear-history-btn" id="clear-history-btn" aria-label="Clear history">Clear</button>
+      </div>
+      <ul class="history-list" id="history-list" aria-live="polite" aria-label="Conversion history list">
+        <li class="history-empty" id="history-empty">
+          <span class="history-empty-icon">📋</span>
+          <span>Your conversions will appear here</span>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+      <p>Built with 💡 using pure HTML, CSS &amp; JavaScript &nbsp;·&nbsp; Temperatures calculated to 4 decimal places</p>
+    </footer>
+
+  </div>
+
+  <!-- Toast notification -->
+  <div class="toast" id="toast" role="alert" aria-live="assertive" aria-atomic="true">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+      <polyline points="20 6 9 17 4 12"></polyline>
+    </svg>
+    <span id="toast-msg">Copied to clipboard!</span>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
